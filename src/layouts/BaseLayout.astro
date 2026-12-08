@@ -6,12 +6,22 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  keywords?: string;
+  ogImage?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
-  description = 'ayananomada — Refugio del Alma. Bienestar integral y holístico: Reiki, meditación, mindfulness y sanación energética.',
+  description = 'ayananomada — Refugio del Alma de Rev. Lic. Ana C. Prácticas holísticas para el bienestar integral: Reiki a distancia, meditación, mindfulness, baños de sonido, chakras, cristales y oráculos intuitivos.',
+  keywords = 'ayananomada, bienestar integral, prácticas holísticas, reiki a distancia, mindfulness, meditación guiada, baños de sonido, sonoterapia, armonización de chakras, sanación con cristales, control del estrés, oráculos intuitivos, yoga restaurativo',
+  ogImage = '/images/home-hero.webp',
+  schema,
 } = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://ayananomada.com';
+const canonicalUrl = `${siteUrl}${Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, '')}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 ---
 
 <!doctype html>
@@ -21,13 +31,38 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Rev. Lic. Ana C. — ayananomada" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/webp" href="/images/logo-sm.webp" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="ayananomada" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Playfair+Display:wght@400;700&display=swap"
       rel="stylesheet"
     />
+
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
   </head>
   <body>
     <Header />

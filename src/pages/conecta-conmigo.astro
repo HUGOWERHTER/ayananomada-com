@@ -1,8 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Conecta Conmigo — ayananomada',
+  url: 'https://ayananomada.com/conecta-conmigo',
+  description:
+    'Agenda tu sesión de Reiki, mindfulness, sonoterapia, armonización de chakras u oráculos intuitivos, o escribe directamente a refugio@ayananomada.com.',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Rev. Lic. Ana C.',
+    email: 'refugio@ayananomada.com',
+  },
+};
 ---
 
-<BaseLayout title="Conecta Conmigo – ayananomada">
+<BaseLayout
+  title="Conecta Conmigo — Reserva tu Sesión | ayananomada"
+  description="Contacta con ayananomada para agendar sesiones de Reiki a distancia, mindfulness, baños de sonido, armonización de chakras u oráculos intuitivos. Escribe a refugio@ayananomada.com."
+  ogImage="/images/conecta.jpg"
+  schema={contactSchema}
+>
   <div class="container conecta-page">
     <div class="spacer-40"></div>
 

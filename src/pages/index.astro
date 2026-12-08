@@ -1,8 +1,52 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const homeSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'ayananomada',
+    url: 'https://ayananomada.com',
+    inLanguage: 'es',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: 'ayananomada — Refugio del Alma',
+    url: 'https://ayananomada.com',
+    email: 'refugio@ayananomada.com',
+    image: 'https://ayananomada.com/images/home-hero.webp',
+    logo: 'https://ayananomada.com/images/logo.webp',
+    description:
+      'Refugio del Alma itinerante de bienestar integral y prácticas holísticas: Reiki a distancia, meditación, mindfulness, baños de sonido, armonización de chakras, sanación con cristales y oráculos intuitivos.',
+    areaServed: 'Worldwide',
+    availableLanguage: ['Spanish'],
+    founder: {
+      '@type': 'Person',
+      name: 'Rev. Lic. Ana C.',
+      jobTitle: 'Facilitadora Holística de Bienestar',
+    },
+    knowsAbout: [
+      'Reiki Usui a distancia',
+      'Sanación energética con cristales',
+      'Meditación guiada y Mindfulness',
+      'Sonoterapia y Baños de Sonido',
+      'Armonización de Chakras',
+      'Yin Yoga y Yoga Restaurativo',
+      'Control del Estrés',
+      'Lectura de Oráculos Intuitivos',
+      'Conexión con la Naturaleza',
+    ],
+  },
+];
 ---
 
-<BaseLayout title="ayananomada – ayananomada">
+<BaseLayout
+  title="ayananomada — Refugio del Alma | Bienestar Integral y Prácticas Holísticas"
+  description="Bienvenido a ayananomada, el Refugio del Alma de Rev. Lic. Ana C. Sesiones online y a distancia de Reiki, mindfulness, baños de sonido, armonización de chakras, cristales y oráculos intuitivos."
+  ogImage="/images/home-hero.webp"
+  schema={homeSchema}
+>
   <div class="container">
     <div class="spacer-80"></div>
 

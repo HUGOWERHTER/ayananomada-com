@@ -1,8 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Rev. Lic. Ana C.',
+  alternateName: 'ayananomada',
+  jobTitle: 'Facilitadora Holística de Bienestar',
+  url: 'https://ayananomada.com/sobre-mi',
+  image: 'https://ayananomada.com/images/sobre-1.jpg',
+  email: 'refugio@ayananomada.com',
+  description:
+    'Licenciada en Ciencias de la Educación (Psicopedagogía e Inclusión), Ministra ordenada, Reiki Master & Teacher Usui, Instructora en Mindfulness, Yin Yoga y Yoga Restaurativo, Master en Armonización de Chakras y Sanadora Energética con Cristales y Sonidos.',
+  knowsAbout: [
+    'Reiki Usui',
+    'Yoga Restaurativo',
+    'Yin Yoga',
+    'Mindfulness',
+    'Armonización de Chakras',
+    'Sanación Energética con Cristales',
+    'Sonoterapia',
+    'Psicopedagogía',
+  ],
+};
 ---
 
-<BaseLayout title="Sobre Mí – ayananomada">
+<BaseLayout
+  title="Sobre Mí — Rev. Lic. Ana C. | ayananomada"
+  description="Conoce a Rev. Lic. Ana C., fundadora de ayananomada: Licenciada en Ciencias de la Educación, Reiki Master Usui, Instructora de Mindfulness, Yin Yoga, Yoga Restaurativo y Sanadora Energética."
+  ogImage="/images/sobre-1.jpg"
+  schema={personSchema}
+>
   <div class="container sobre-page">
     <div class="spacer-40"></div>
 
