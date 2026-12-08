@@ -45,6 +45,33 @@ const homeSchema = [
     ],
   },
 ];
+
+const pilares = [
+  {
+    titulo: 'Reiki y Cristales',
+    descripcion:
+      'Equilibrio energético a distancia para liberar bloqueos y recuperar tu paz interior.',
+    href: '/servicios',
+  },
+  {
+    titulo: 'Mindfulness y Yoga',
+    descripcion:
+      'Meditación guiada, respiración y movimiento consciente adaptado a tu ritmo.',
+    href: '/servicios',
+  },
+  {
+    titulo: 'Sonoterapia y Chakras',
+    descripcion:
+      'Vibraciones sanadoras y armonización de tus centros de energía.',
+    href: '/servicios',
+  },
+  {
+    titulo: 'Oráculos y Naturaleza',
+    descripcion:
+      'Lecturas intuitivas evolutivas y prácticas de conexión con la energía natural.',
+    href: '/servicios',
+  },
+];
 ---
 
 <BaseLayout
@@ -53,13 +80,11 @@ const homeSchema = [
   ogImage="/images/home-hero.webp"
   schema={homeSchema}
 >
-  <div class="container">
-    <div class="spacer-80"></div>
-
+  <div class="container home-page">
     <!-- Hero Section -->
     <section class="two-col two-col--flush hero-section">
       <div class="hero-left center-block">
-        <h2 class="script-heading hero-title">Refugio del Alma</h2>
+        <h1 class="script-heading hero-title">Refugio del Alma</h1>
         <a href="/" class="hero-lotus-link" aria-label="ayananomada">
           <img
             src="/images/logo.webp"
@@ -69,7 +94,17 @@ const homeSchema = [
             height="488"
           />
         </a>
-        <h2 class="brand-wordmark">ayananomada</h2>
+        <p class="brand-wordmark">ayananomada</p>
+        <p class="hero-subtitle">
+          Prácticas holísticas para tu bienestar integral: Reiki a distancia,
+          Mindfulness, Sonoterapia, Yoga y Oráculos Intuitivos.
+        </p>
+        <div class="hero-actions">
+          <a href="/servicios" class="btn-pill">Explorar Servicios</a>
+          <a href="/conecta-conmigo" class="hero-secondary-link">
+            Conecta Conmigo
+          </a>
+        </div>
       </div>
 
       <div class="hero-right">
@@ -83,10 +118,8 @@ const homeSchema = [
       </div>
     </section>
 
-    <div class="spacer-80"></div>
-
     <!-- Intro Section -->
-    <section class="two-col intro-section">
+    <section class="two-col home-section">
       <div class="intro-copy">
         <p>
           ¡Hola tesoro! Te doy la bienvenida a este Refugio del Alma. Un refugio
@@ -99,6 +132,9 @@ const homeSchema = [
           sitios te ofrezco un abrazo invisible que te guía a redescubrir tu
           fuerza, tu paz y tu energía. Este es tu refugio de auto-cuidado.
         </p>
+        <div class="section-cta">
+          <a href="/sobre-mi" class="btn-pill">Conoce mi historia</a>
+        </div>
       </div>
 
       <div>
@@ -112,17 +148,8 @@ const homeSchema = [
       </div>
     </section>
 
-    <div class="spacer-140"></div>
-    <div class="spacer-40"></div>
-
-    <div class="center-block">
-      <a href="/sobre-mi" class="btn-pill">Quiero Saber Más</a>
-    </div>
-
-    <div class="spacer-90"></div>
-
     <!-- Reconecta Section -->
-    <section class="two-col esencia-section">
+    <section class="two-col home-section">
       <div>
         <img
           src="/images/home-esencia.webp"
@@ -151,34 +178,59 @@ const homeSchema = [
       </div>
     </section>
 
-    <div class="spacer-40"></div>
+    <!-- Pilares / Vista rápida de servicios -->
+    <section class="home-section pilares-section">
+      <h2 class="script-heading pilares-title">Caminos para tu Bienestar</h2>
+      <div class="pilares-grid">
+        {pilares.map((pilar) => (
+          <a href={pilar.href} class="pilar-card">
+            <h3>{pilar.titulo}</h3>
+            <p>{pilar.descripcion}</p>
+          </a>
+        ))}
+      </div>
+      <div class="center-block">
+        <a href="/servicios" class="btn-pill">Ver todos los servicios</a>
+      </div>
+    </section>
 
-    <div class="center-block">
-      <a href="/servicios" class="btn-pill">Quiero Saber Más</a>
-    </div>
-
-    <div class="spacer-40"></div>
+    <!-- Cierre cálido -->
+    <section class="closing-banner center-block">
+      <h2 class="script-heading closing-title">
+        ¿Listo para tu momento de calma?
+      </h2>
+      <p>
+        Escríbeme para agendar tu sesión online o a distancia, o para resolver
+        cualquier duda sobre tu proceso.
+      </p>
+      <a href="/conecta-conmigo" class="btn-pill">Conecta Conmigo</a>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
+  .home-page {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
   .hero-left {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 20px 28px;
   }
 
   .hero-title {
     font-size: 70px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .hero-lotus-link {
     display: inline-block;
-    width: 40%;
-    margin: 8px auto 12px;
+    width: 36%;
+    margin: 4px auto 8px;
   }
 
   .hero-lotus {
@@ -190,9 +242,37 @@ const homeSchema = [
   .brand-wordmark {
     font-family: var(--font-serif);
     font-weight: 700;
-    font-size: 36px;
+    font-size: 34px;
     color: var(--text-taupe);
-    margin: 8px 0 0;
+    margin: 4px 0 14px;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    color: var(--text-taupe);
+    max-width: 440px;
+    margin: 0 0 24px;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-secondary-link {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--accent-terracotta);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .hero-secondary-link:hover {
+    color: var(--nav-hover);
   }
 
   .hero-photo {
@@ -205,19 +285,26 @@ const homeSchema = [
     object-fit: cover;
   }
 
+  .home-section {
+    margin-top: 72px;
+  }
+
   .intro-copy p,
   .esencia-copy p {
     color: var(--text-taupe);
     margin: 0 0 1.4em;
   }
 
-  .intro-copy p:last-child,
   .esencia-copy p:last-child {
     margin-bottom: 0;
   }
 
+  .section-cta {
+    margin-top: 24px;
+  }
+
   .intro-photo {
-    width: 55%;
+    width: 58%;
   }
 
   .esencia-photo {
@@ -230,13 +317,84 @@ const homeSchema = [
     margin-bottom: 24px;
   }
 
+  .pilares-title {
+    font-size: 46px;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .pilar-card {
+    background-color: #fffaf3;
+    border: 1px solid var(--border-cream);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .pilar-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(165, 143, 120, 0.12);
+  }
+
+  .pilar-card h3 {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent-olive);
+    margin: 0 0 10px;
+  }
+
+  .pilar-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-taupe);
+    margin: 0;
+  }
+
+  .closing-banner {
+    margin-top: 72px;
+    background-color: #fffaf3;
+    border: 1px solid var(--border-cream);
+    border-radius: 24px;
+    padding: 40px 24px;
+  }
+
+  .closing-title {
+    font-size: 42px;
+    margin-bottom: 12px;
+  }
+
+  .closing-banner p {
+    max-width: 560px;
+    margin: 0 auto 24px;
+    color: var(--text-taupe);
+  }
+
+  @media (max-width: 960px) {
+    .pilares-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
   @media (max-width: 768px) {
     .hero-title {
       font-size: 48px;
     }
 
     .brand-wordmark {
-      font-size: 28px;
+      font-size: 26px;
+    }
+
+    .home-section {
+      margin-top: 52px;
     }
 
     .intro-photo,
@@ -244,8 +402,14 @@ const homeSchema = [
       width: 75%;
     }
 
-    .esencia-title {
+    .esencia-title,
+    .pilares-title,
+    .closing-title {
       font-size: 34px;
+    }
+
+    .pilares-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>
