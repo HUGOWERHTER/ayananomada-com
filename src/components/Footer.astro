@@ -1,0 +1,91 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="copyright">Copyright &copy; 2026 ayananomada</p>
+  </div>
+</footer>
+
+<button
+  id="ast-scroll-top"
+  type="button"
+  class="scroll-top"
+  aria-label="Volver arriba"
+  hidden
+>
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+  </svg>
+</button>
+
+<script>
+  const scrollBtn = document.getElementById('ast-scroll-top');
+  if (scrollBtn) {
+    const toggleScrollBtn = () => {
+      scrollBtn.hidden = window.scrollY < 200;
+    };
+    window.addEventListener('scroll', toggleScrollBtn, { passive: true });
+    toggleScrollBtn();
+
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+</script>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-ivory);
+    border-top: 1px solid var(--border-cream);
+    min-height: 80px;
+    padding: 20px 0;
+    margin-top: 60px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .copyright {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text-taupe);
+  }
+
+  .scroll-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    width: 2.1em;
+    height: 2.1em;
+    font-size: 15px;
+    background-color: var(--link-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 99;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+  }
+
+  .scroll-top[hidden] {
+    display: none;
+  }
+
+  .scroll-top:hover {
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    .copyright {
+      font-size: 20px;
+    }
+  }
+</style>

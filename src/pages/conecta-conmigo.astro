@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Conecta Conmigo – ayananomada">
+  <div class="container conecta-page">
+    <div class="spacer-40"></div>
+
+    <!-- Intro 2-column -->
+    <section class="two-col conecta-intro">
+      <div>
+        <img
+          src="/images/conecta.jpg"
+          alt="Conecta con ayananomada"
+          class="oval-photo conecta-photo"
+          width="576"
+          height="1024"
+        />
+      </div>
+
+      <div class="conecta-copy center-block">
+        <p>
+          ¡Hola tesoro! Me encantaría saber de ti. Si tienes alguna pregunta
+          sobre las sesiones, quieres agendar una consulta o simplemente quieres
+          compartir tu historia, este es tu espacio. Por favor, rellena el
+          formulario y te responderé lo antes posible. ¡Gracias por conectar
+          tesoro!
+        </p>
+      </div>
+    </section>
+
+    <div class="spacer-40"></div>
+
+    <!-- Contact Form -->
+    <section class="form-section">
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="field-group">
+          <label for="nombre">
+            Nombre <span class="required">*</span>
+          </label>
+          <input type="text" id="nombre" name="nombre" required />
+        </div>
+
+        <div class="field-group">
+          <label for="email">
+            Email <span class="required">*</span>
+          </label>
+          <input type="email" id="email" name="email" required />
+          <p class="field-help">
+            Si prefieres, también puedes escribirme directamente
+            <a href="mailto:refugio@ayananomada.com">refugio@ayananomada.com</a>
+          </p>
+        </div>
+
+        <div class="field-group">
+          <label for="asunto">Asunto</label>
+          <input type="text" id="asunto" name="asunto" />
+        </div>
+
+        <div class="field-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+          <p class="field-help">
+            Tu privacidad es importante para mí. La información que compartas
+            aquí es completamente confidencial y nunca será compartida.
+          </p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Enviar</button>
+        </div>
+
+        <div id="form-feedback" class="form-feedback" hidden></div>
+      </form>
+    </section>
+
+    <div class="spacer-40"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const servicioParam = params.get('servicio');
+  const asuntoInput = document.getElementById('asunto') as HTMLInputElement | null;
+  if (servicioParam && asuntoInput && !asuntoInput.value) {
+    asuntoInput.value = `Consulta sobre: ${servicioParam}`;
+  }
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('form-feedback');
+
+  if (form && feedback) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = (document.getElementById('nombre') as HTMLInputElement).value.trim();
+      const email = (document.getElementById('email') as HTMLInputElement).value.trim();
+      const asunto = (document.getElementById('asunto') as HTMLInputElement).value.trim();
+      const mensaje = (document.getElementById('mensaje') as HTMLTextAreaElement).value.trim();
+
+      if (!nombre || !email) {
+        feedback.hidden = false;
+        feedback.className = 'form-feedback error';
+        feedback.textContent = 'Por favor, completa tu nombre y correo electrónico.';
+        return;
+      }
+
+      const subject = encodeURIComponent(asunto || `Mensaje de ${nombre} — ayananomada`);
+      const body = encodeURIComponent(`Nombre: ${nombre}\nEmail: ${email}\n\n${mensaje}`);
+      window.location.href = `mailto:refugio@ayananomada.com?subject=${subject}&body=${body}`;
+
+      feedback.hidden = false;
+      feedback.className = 'form-feedback success';
+      feedback.textContent =
+        '¡Gracias por conectar, tesoro! Se abrirá tu cliente de correo para enviar el mensaje a refugio@ayananomada.com.';
+    });
+  }
+</script>
+
+<style>
+  .conecta-photo {
+    width: 65%;
+  }
+
+  .conecta-copy p {
+    color: var(--text-taupe);
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  .form-section {
+    max-width: 680px;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field-group label {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: #333333;
+  }
+
+  .required {
+    color: #d63638;
+  }
+
+  .field-group input,
+  .field-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+  }
+
+  .field-group input:focus,
+  .field-group textarea:focus {
+    outline: none;
+    border-color: var(--form-blue);
+  }
+
+  .field-help {
+    font-size: 13px;
+    color: var(--slate-body);
+    margin: 2px 0 0;
+  }
+
+  .field-help a {
+    color: var(--slate-body);
+  }
+
+  .submit-btn {
+    background-color: var(--form-blue);
+    color: #ffffff;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 400;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .submit-btn:hover {
+    background-color: #05588e;
+  }
+
+  .form-feedback {
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .form-feedback.error {
+    background-color: #fde8e8;
+    color: #9b1c1c;
+  }
+
+  .form-feedback.success {
+    background-color: #f3f6ec;
+    color: var(--accent-olive);
+  }
+
+  @media (max-width: 768px) {
+    .conecta-photo {
+      width: 75%;
+    }
+  }
+</style>

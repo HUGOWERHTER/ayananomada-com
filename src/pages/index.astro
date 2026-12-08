@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="ayananomada – ayananomada">
+  <div class="container">
+    <div class="spacer-80"></div>
+
+    <!-- Hero Section -->
+    <section class="two-col two-col--flush hero-section">
+      <div class="hero-left center-block">
+        <h2 class="script-heading hero-title">Refugio del Alma</h2>
+        <a href="/" class="hero-lotus-link" aria-label="ayananomada">
+          <img
+            src="/images/logo.webp"
+            alt="Logo ayananomada"
+            class="hero-lotus"
+            width="799"
+            height="488"
+          />
+        </a>
+        <h2 class="brand-wordmark">ayananomada</h2>
+      </div>
+
+      <div class="hero-right">
+        <img
+          src="/images/home-hero.webp"
+          alt="Ana meditando en la naturaleza"
+          class="hero-photo"
+          width="879"
+          height="1024"
+        />
+      </div>
+    </section>
+
+    <div class="spacer-80"></div>
+
+    <!-- Intro Section -->
+    <section class="two-col intro-section">
+      <div class="intro-copy">
+        <p>
+          ¡Hola tesoro! Te doy la bienvenida a este Refugio del Alma. Un refugio
+          itinerante, un espacio en movimiento, que es tuyo y mío, estés dónde
+          estés, en cualquier parte del mundo. Porque este Refugio no es fijo,
+          es dinámico, es impermanente, como la energía misma, y se mueve hacia
+          donde la energía y la naturaleza lo convique. Un día está en la playa,
+          otro en la montaña, otro puede estar en un lago alpino, a la orilla de
+          un rio, de unas termas, en un humedal, etc. Y desde cualquiera de esos
+          sitios te ofrezco un abrazo invisible que te guía a redescubrir tu
+          fuerza, tu paz y tu energía. Este es tu refugio de auto-cuidado.
+        </p>
+      </div>
+
+      <div>
+        <img
+          src="/images/home-intro.webp"
+          alt="Refugio en la naturaleza"
+          class="oval-photo intro-photo"
+          width="576"
+          height="1024"
+        />
+      </div>
+    </section>
+
+    <div class="spacer-140"></div>
+    <div class="spacer-40"></div>
+
+    <div class="center-block">
+      <a href="/sobre-mi" class="btn-pill">Quiero Saber Más</a>
+    </div>
+
+    <div class="spacer-90"></div>
+
+    <!-- Reconecta Section -->
+    <section class="two-col esencia-section">
+      <div>
+        <img
+          src="/images/home-esencia.webp"
+          alt="Práctica de bienestar holístico"
+          class="oval-photo esencia-photo"
+          width="576"
+          height="1024"
+        />
+      </div>
+
+      <div class="esencia-copy">
+        <h2 class="script-heading esencia-title">
+          Reconecta con tu Verdadera Esencia
+        </h2>
+        <p>
+          Con más de 20 años de práctica en Yoga, Meditación y Reiki, y 15 años
+          como educadora, he dedicado mi vida a explorar el camino hacia la paz
+          interior. En este espacio, te ofrezco un sostén amable para
+          acompañarte en tu propio viaje.
+        </p>
+        <p>
+          Mi gran pasión es crear un refugio de confianza: un espacio seguro e
+          íntimo donde tu cuerpo, mente y espíritu puedan reencontrarse y
+          desplegarse con plena libertad.
+        </p>
+      </div>
+    </section>
+
+    <div class="spacer-40"></div>
+
+    <div class="center-block">
+      <a href="/servicios" class="btn-pill">Quiero Saber Más</a>
+    </div>
+
+    <div class="spacer-40"></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .hero-title {
+    font-size: 70px;
+    margin-bottom: 16px;
+  }
+
+  .hero-lotus-link {
+    display: inline-block;
+    width: 40%;
+    margin: 8px auto 12px;
+  }
+
+  .hero-lotus {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .brand-wordmark {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 36px;
+    color: var(--text-taupe);
+    margin: 8px 0 0;
+  }
+
+  .hero-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0.54;
+    object-fit: cover;
+  }
+
+  .intro-copy p,
+  .esencia-copy p {
+    color: var(--text-taupe);
+    margin: 0 0 1.4em;
+  }
+
+  .intro-copy p:last-child,
+  .esencia-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  .intro-photo {
+    width: 55%;
+  }
+
+  .esencia-photo {
+    width: 68%;
+  }
+
+  .esencia-title {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 48px;
+    }
+
+    .brand-wordmark {
+      font-size: 28px;
+    }
+
+    .intro-photo,
+    .esencia-photo {
+      width: 75%;
+    }
+
+    .esencia-title {
+      font-size: 34px;
+    }
+  }
+</style>

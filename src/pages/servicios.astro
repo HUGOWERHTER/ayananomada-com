@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const servicios = [
+  {
+    titulo: 'Sesiones de Reiki y Sanación Energética',
+    imagen: '/images/serv-reiki.jpg',
+    descripcion:
+      'Sesiones a distancia para equilibrar tu energía, liberar bloqueos y promover una profunda sensación de paz, sin importar dónde te encuentres. Las sesiones 1:1 se realizan a través de videollamada con una duración de 30 minutos. Las sesiones a distancia son sin cámara y sin llamada, y se entrega una devolución. Las sesiones de sanación energética con cristales, a distancia.',
+    cta: 'Reserva tu Sesion',
+  },
+  {
+    titulo: 'Meditaciones Guiadas y Mindfulness',
+    imagen: '/images/serv-meditacion.jpg',
+    descripcion:
+      'Prácticas personalizadas para soltar el estrés acumulado, calmar la mente y reencontrar tu centro en medio del ruido cotidiano. Las sesiones 1:1 se realizan a través de videollamada con una duración de 10 min, 20 min, o 30 min. Las sesiones de mindfulness a distancia se realizan a través de un video enviado. Ideal para quienes no les guste comunicarse en vivo y en directo y puedan utilizar en cualquier momento de su día.',
+    cta: 'Reserva tu Sesión',
+  },
+  {
+    titulo: 'Armonización de Chakras',
+    imagen: '/images/serv-chakras.jpg',
+    descripcion:
+      'Restauramos el flujo energético de tu cuerpo a través de la armonización de tus centros de energía (chakras), devolviéndote el equilibrio y la vitalidad. Las Sesiones 1:1 se realizan a través de videollamada con una duración aproximada de 15 minutos. Las sesiones a distancia sin cámara ni llamada se les hace una devolución.',
+    cta: 'Reserva tu Sesión',
+  },
+  {
+    titulo: 'Sesiones de Control del Estrés',
+    imagen: '/images/serv-estres.jpg',
+    descripcion:
+      'Aprende estrategias prácticas y herramientas efectivas para gestionar el estrés de manera consciente y construir una mayor resiliencia emocional.',
+    cta: 'Reserva tu Sesión',
+  },
+  {
+    titulo: 'Baños de Sonido',
+    imagen: '/images/serv-sonido.jpg',
+    descripcion:
+      'Sumérgete en vibraciones sanadoras que relajan profundamente tu mente y cuerpo. Una experiencia inmersiva que te envuelve y te renueva por completo.',
+    cta: 'Reserva tu Sesión',
+  },
+  {
+    titulo: 'Respiración y Movimiento Consciente',
+    imagen: '/images/serv-respiracion.jpg',
+    descripcion:
+      'Ejercicios suaves adaptados a todas las condiciones físicas. Liberamos la carga corporal, nutrimos tu vitalidad y reconectamos con la sabiduría de tu cuerpo.',
+    cta: 'Reserva tu Sesión',
+  },
+  {
+    titulo: 'Conexión con la Naturaleza',
+    imagen: '/images/serv-naturaleza.jpg',
+    descripcion:
+      'Prácticas guiadas para reconectar con el poder sanador de la naturaleza, una fuente inagotable de energía para recargar tu vitalidad y encontrar claridad.',
+    cta: 'Reserva tu Sesión',
+  },
+  {
+    titulo: 'Lectura de Oráculos Intuitivos',
+    imagen: '/images/serv-oraculos.jpg',
+    descripcion:
+      'Lectura de Oráculos Intuitivos, evolutivos, no predictivos, que te ayudan a modificar hábitos y rutinas diarias para mejorar tu bienestar integral y tu calidad de vida. Tiradas de 1, 2, 3 o más cartas. Sesiones 1:1 en vivo a través de videollamada o Sesiones a distancia sin cámara ni llamada.',
+    cta: 'Reserva tu Sesión',
+  },
+];
+---
+
+<BaseLayout title="Servicios – ayananomada">
+  <div class="container servicios-page">
+    <p class="servicios-intro">
+      Te ofrezco herramientas para afrontar tus desafíos diarios a través de
+      prácticas holísticas diseñadas para nutrir tu bienestar integral (cuerpo,
+      mente, energía y espíritu).
+    </p>
+
+    <div class="servicios-list">
+      {servicios.map((servicio) => (
+        <article class="servicio-item">
+          <h2 class="servicio-titulo">{servicio.titulo}</h2>
+          <div class="servicio-imagen-wrap">
+            <img
+              src={servicio.imagen}
+              alt={servicio.titulo}
+              loading="lazy"
+            />
+          </div>
+          <p class="servicio-desc">{servicio.descripcion}</p>
+          <p class="servicio-cta">
+            <a href={`/conecta-conmigo?servicio=${encodeURIComponent(servicio.titulo)}`}>
+              {servicio.cta}
+            </a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .servicios-page {
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  .servicios-intro {
+    color: var(--slate-body);
+    font-size: 16px;
+    margin: 0 0 28px;
+  }
+
+  .servicios-list {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .servicio-titulo {
+    font-family: var(--font-script);
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--slate-heading);
+    margin: 0 0 20px;
+  }
+
+  .servicio-imagen-wrap {
+    margin-bottom: 20px;
+  }
+
+  .servicio-imagen-wrap img {
+    display: block;
+    max-width: 520px;
+    width: 100%;
+    height: auto;
+  }
+
+  .servicio-desc {
+    color: var(--slate-body);
+    margin: 0 0 16px;
+    line-height: 1.7;
+  }
+
+  .servicio-cta {
+    margin: 0;
+  }
+
+  .servicio-cta a {
+    color: var(--link-blue);
+    text-decoration: underline;
+    font-size: 16px;
+  }
+
+  .servicio-cta a:hover {
+    opacity: 0.8;
+  }
+</style>
