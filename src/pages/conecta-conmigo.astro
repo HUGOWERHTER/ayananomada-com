@@ -139,10 +139,11 @@ const contactSchema = {
   }
 
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
   const feedback = document.getElementById('form-feedback');
 
-  if (form && feedback) {
-    form.addEventListener('submit', (e) => {
+  if (form && feedback && submitBtn) {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const nombre = (document.getElementById('nombre') as HTMLInputElement).value.trim();
       const email = (document.getElementById('email') as HTMLInputElement).value.trim();
@@ -156,14 +157,46 @@ const contactSchema = {
         return;
       }
 
-      const subject = encodeURIComponent(asunto || `Mensaje de ${nombre} — ayananomada`);
-      const body = encodeURIComponent(`Nombre: ${nombre}\nEmail: ${email}\n\n${mensaje}`);
-      window.location.href = `mailto:refugio@ayananomada.com?subject=${subject}&body=${body}`;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
 
-      feedback.hidden = false;
-      feedback.className = 'form-feedback success';
-      feedback.textContent =
-        '¡Gracias por conectar, tesoro! Se abrirá tu aplicación de correo para enviar el mensaje a refugio@ayananomada.com.';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: 'a1ebf276-0133-4954-a8df-8814e28bd852',
+            from_name: 'ayananomada.com',
+            subject: asunto || `Mensaje de ${nombre} — ayananomada`,
+            name: nombre,
+            email,
+            message: mensaje || '(Sin mensaje adicional)',
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Error al enviar');
+        }
+
+        feedback.hidden = false;
+        feedback.className = 'form-feedback success';
+        feedback.textContent =
+          '¡Gracias por conectar, tesoro! Tu mensaje fue enviado y te responderé lo antes posible.';
+        form.reset();
+      } catch {
+        const subject = encodeURIComponent(asunto || `Mensaje de ${nombre} — ayananomada`);
+        const body = encodeURIComponent(`Nombre: ${nombre}\nEmail: ${email}\n\n${mensaje}`);
+        feedback.hidden = false;
+        feedback.className = 'form-feedback error';
+        feedback.innerHTML = `No se pudo enviar automáticamente. Puedes escribirme directo a <a href="mailto:refugio@ayananomada.com?subject=${subject}&body=${body}">refugio@ayananomada.com</a>.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar';
+      }
     });
   }
 </script>
