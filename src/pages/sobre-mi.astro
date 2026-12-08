@@ -40,9 +40,8 @@ const personSchema = {
   <div class="container sobre-page">
     <header class="sobre-header center-block">
       <h1 class="script-heading sobre-title">Sobre Mí</h1>
-      <p class="bio-subtitle">
-        Rev. Lic. Ana C. Facilitadora Holística de Bienestar Integral
-      </p>
+      <p class="bio-name">Rev. Lic. Ana C.</p>
+      <p class="bio-role">Facilitadora Holística de Bienestar Integral</p>
     </header>
 
     <!-- Section 1: Foto Izquierda | Texto Derecha -->
@@ -216,10 +215,19 @@ const personSchema = {
     margin-bottom: 10px;
   }
 
-  .bio-subtitle {
+  .bio-name {
     font-family: var(--font-serif);
-    font-size: 18px;
+    font-size: 19px;
+    font-weight: 700;
     color: var(--accent-olive);
+    margin: 0 0 4px;
+  }
+
+  .bio-role {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text-taupe);
     margin: 0;
   }
 
