@@ -7,72 +7,66 @@ const servicios = [
     imagen: '/images/serv-reiki.jpg',
     descripcion:
       'Sesiones a distancia para equilibrar tu energía, liberar bloqueos y promover una profunda sensación de paz, sin importar dónde te encuentres. Las sesiones 1:1 se realizan a través de videollamada con una duración de 30 minutos. Las sesiones a distancia son sin cámara y sin llamada, y se entrega una devolución. Las sesiones de sanación energética con cristales, a distancia.',
-    cta: 'Reserva tu Sesion',
   },
   {
     titulo: 'Meditaciones Guiadas y Mindfulness',
     imagen: '/images/serv-meditacion.jpg',
     descripcion:
       'Prácticas personalizadas para soltar el estrés acumulado, calmar la mente y reencontrar tu centro en medio del ruido cotidiano. Las sesiones 1:1 se realizan a través de videollamada con una duración de 10 min, 20 min, o 30 min. Las sesiones de mindfulness a distancia se realizan a través de un video enviado. Ideal para quienes no les guste comunicarse en vivo y en directo y puedan utilizar en cualquier momento de su día.',
-    cta: 'Reserva tu Sesión',
   },
   {
     titulo: 'Armonización de Chakras',
     imagen: '/images/serv-chakras.jpg',
     descripcion:
-      'Restauramos el flujo energético de tu cuerpo a través de la armonización de tus centros de energía (chakras), devolviéndote el equilibrio y la vitalidad. Las Sesiones 1:1 se realizan a través de videollamada con una duración aproximada de 15 minutos. Las sesiones a distancia sin cámara ni llamada se les hace una devolución.',
-    cta: 'Reserva tu Sesión',
+      'Restauramos el flujo energético de tu cuerpo a través de la armonización de tus centros de energía (chakras), devolviéndote el equilibrio y la vitalidad. Las sesiones 1:1 se realizan a través de videollamada con una duración aproximada de 15 minutos. Las sesiones a distancia sin cámara ni llamada incluyen devolución.',
   },
   {
     titulo: 'Sesiones de Control del Estrés',
     imagen: '/images/serv-estres.jpg',
     descripcion:
       'Aprende estrategias prácticas y herramientas efectivas para gestionar el estrés de manera consciente y construir una mayor resiliencia emocional.',
-    cta: 'Reserva tu Sesión',
   },
   {
     titulo: 'Baños de Sonido',
     imagen: '/images/serv-sonido.jpg',
     descripcion:
       'Sumérgete en vibraciones sanadoras que relajan profundamente tu mente y cuerpo. Una experiencia inmersiva que te envuelve y te renueva por completo.',
-    cta: 'Reserva tu Sesión',
   },
   {
     titulo: 'Respiración y Movimiento Consciente',
     imagen: '/images/serv-respiracion.jpg',
     descripcion:
       'Ejercicios suaves adaptados a todas las condiciones físicas. Liberamos la carga corporal, nutrimos tu vitalidad y reconectamos con la sabiduría de tu cuerpo.',
-    cta: 'Reserva tu Sesión',
   },
   {
     titulo: 'Conexión con la Naturaleza',
     imagen: '/images/serv-naturaleza.jpg',
     descripcion:
       'Prácticas guiadas para reconectar con el poder sanador de la naturaleza, una fuente inagotable de energía para recargar tu vitalidad y encontrar claridad.',
-    cta: 'Reserva tu Sesión',
   },
   {
     titulo: 'Lectura de Oráculos Intuitivos',
     imagen: '/images/serv-oraculos.jpg',
     descripcion:
-      'Lectura de Oráculos Intuitivos, evolutivos, no predictivos, que te ayudan a modificar hábitos y rutinas diarias para mejorar tu bienestar integral y tu calidad de vida. Tiradas de 1, 2, 3 o más cartas. Sesiones 1:1 en vivo a través de videollamada o Sesiones a distancia sin cámara ni llamada.',
-    cta: 'Reserva tu Sesión',
+      'Lectura de Oráculos Intuitivos, evolutivos, no predictivos, que te ayudan a modificar hábitos y rutinas diarias para mejorar tu bienestar integral y tu calidad de vida. Tiradas de 1, 2, 3 o más cartas. Sesiones 1:1 en vivo a través de videollamada o sesiones a distancia sin cámara ni llamada.',
   },
 ];
 ---
 
 <BaseLayout title="Servicios – ayananomada">
   <div class="container servicios-page">
-    <p class="servicios-intro">
-      Te ofrezco herramientas para afrontar tus desafíos diarios a través de
-      prácticas holísticas diseñadas para nutrir tu bienestar integral (cuerpo,
-      mente, energía y espíritu).
-    </p>
+    <header class="servicios-header center-block">
+      <h1 class="script-heading servicios-heading">Servicios Holísticos</h1>
+      <p class="servicios-intro">
+        Te ofrezco herramientas para afrontar tus desafíos diarios a través de
+        prácticas holísticas diseñadas para nutrir tu bienestar integral
+        (cuerpo, mente, energía y espíritu).
+      </p>
+    </header>
 
-    <div class="servicios-list">
+    <div class="servicios-grid">
       {servicios.map((servicio) => (
-        <article class="servicio-item">
-          <h2 class="servicio-titulo">{servicio.titulo}</h2>
+        <article class="servicio-card">
           <div class="servicio-imagen-wrap">
             <img
               src={servicio.imagen}
@@ -80,12 +74,18 @@ const servicios = [
               loading="lazy"
             />
           </div>
-          <p class="servicio-desc">{servicio.descripcion}</p>
-          <p class="servicio-cta">
-            <a href={`/conecta-conmigo?servicio=${encodeURIComponent(servicio.titulo)}`}>
-              {servicio.cta}
-            </a>
-          </p>
+          <div class="servicio-body">
+            <h2 class="script-heading servicio-titulo">{servicio.titulo}</h2>
+            <p class="servicio-desc">{servicio.descripcion}</p>
+            <div class="servicio-cta">
+              <a
+                href={`/conecta-conmigo?servicio=${encodeURIComponent(servicio.titulo)}`}
+                class="btn-pill"
+              >
+                Reserva tu Sesión
+              </a>
+            </div>
+          </div>
         </article>
       ))}
     </div>
@@ -94,59 +94,82 @@ const servicios = [
 
 <style>
   .servicios-page {
-    padding-top: 24px;
-    padding-bottom: 40px;
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .servicios-header {
+    max-width: 740px;
+    margin: 0 auto 48px;
+  }
+
+  .servicios-heading {
+    font-size: 56px;
+    margin-bottom: 16px;
   }
 
   .servicios-intro {
-    color: var(--slate-body);
+    color: var(--text-taupe);
     font-size: 16px;
-    margin: 0 0 28px;
+    line-height: 1.75;
+    margin: 0;
   }
 
-  .servicios-list {
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .servicio-card {
+    background-color: #fffaf3;
+    border: 1px solid var(--border-cream);
+    border-radius: 24px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 48px;
-  }
-
-  .servicio-titulo {
-    font-family: var(--font-script);
-    font-size: 42px;
-    font-weight: 400;
-    line-height: 1.3;
-    color: var(--slate-heading);
-    margin: 0 0 20px;
-  }
-
-  .servicio-imagen-wrap {
-    margin-bottom: 20px;
+    gap: 20px;
+    box-shadow: 0 10px 28px rgba(165, 143, 120, 0.08);
   }
 
   .servicio-imagen-wrap img {
     display: block;
-    max-width: 520px;
     width: 100%;
-    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  .servicio-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .servicio-titulo {
+    font-size: 36px;
+    line-height: 1.25;
+    margin-bottom: 12px;
   }
 
   .servicio-desc {
-    color: var(--slate-body);
-    margin: 0 0 16px;
+    color: var(--text-taupe);
+    margin: 0 0 24px;
     line-height: 1.7;
+    flex: 1;
   }
 
   .servicio-cta {
-    margin: 0;
+    margin-top: auto;
   }
 
-  .servicio-cta a {
-    color: var(--link-blue);
-    text-decoration: underline;
-    font-size: 16px;
-  }
+  @media (max-width: 860px) {
+    .servicios-grid {
+      grid-template-columns: 1fr;
+    }
 
-  .servicio-cta a:hover {
-    opacity: 0.8;
+    .servicios-heading {
+      font-size: 44px;
+    }
   }
 </style>

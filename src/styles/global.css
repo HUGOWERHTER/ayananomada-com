@@ -94,14 +94,17 @@ a {
   display: block;
   margin: 0 auto;
   border-radius: 500px;
-  opacity: 0.26;
+  opacity: 0.88;
   object-fit: cover;
+  box-shadow: 0 12px 32px rgba(165, 143, 120, 0.14);
 }
 
 .faded-photo {
   display: block;
   margin: 0 auto;
-  opacity: 0.26;
+  opacity: 0.88;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(165, 143, 120, 0.14);
 }
 
 .spacer-40 {

@@ -50,29 +50,31 @@
   .copyright {
     margin: 0;
     font-family: var(--font-serif);
-    font-size: 28px;
+    font-size: 15px;
     font-weight: 400;
+    letter-spacing: 0.02em;
     color: var(--text-taupe);
   }
 
   .scroll-top {
     position: fixed;
-    right: 30px;
-    bottom: 30px;
-    width: 2.1em;
-    height: 2.1em;
+    right: 28px;
+    bottom: 28px;
+    width: 40px;
+    height: 40px;
     font-size: 15px;
-    background-color: var(--link-blue);
+    background-color: var(--accent-olive);
     color: #ffffff;
     border: none;
-    border-radius: 2px;
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(138, 154, 91, 0.28);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 99;
-    opacity: 0.9;
-    transition: opacity 0.2s ease;
+    opacity: 0.92;
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
   .scroll-top[hidden] {
@@ -81,11 +83,12 @@
 
   .scroll-top:hover {
     opacity: 1;
+    transform: translateY(-2px);
   }
 
   @media (max-width: 768px) {
     .copyright {
-      font-size: 20px;
+      font-size: 14px;
     }
   }
 </style>
