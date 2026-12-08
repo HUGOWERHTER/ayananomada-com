@@ -2,5 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/servicios",
+      "destination": "/sesiones",
+      "permanent": true
+    },
+    {
+      "source": "/servicios/",
+      "destination": "/sesiones",
+      "permanent": true
+    }
+  ]
 }
