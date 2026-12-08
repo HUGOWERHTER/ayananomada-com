@@ -79,7 +79,7 @@ const faqs = [
   {
     pregunta: '¿Cómo puedo agendar una sesión o resolver dudas antes de reservar?',
     respuesta:
-      'Haz clic en «Reserva tu Sesión» en la práctica que te interese o escribe directamente a refugio@ayananomada.com a través de la página Conecta Conmigo.',
+      'Haz clic en «Reserva tu Sesión» en la práctica que te interese para elegir día y horario en el calendario, o escribe directamente a refugio@ayananomada.com.',
   },
 ];
 
@@ -150,7 +150,7 @@ const serviciosSchema = [
             <p class="servicio-desc">{servicio.descripcion}</p>
             <div class="servicio-cta">
               <a
-                href={`/conecta-conmigo?servicio=${encodeURIComponent(servicio.titulo)}`}
+                href={`/reservar?servicio=${encodeURIComponent(servicio.titulo)}`}
                 class="btn-pill"
               >
                 Reserva tu Sesión →
