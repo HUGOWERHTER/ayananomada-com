@@ -59,25 +59,7 @@ const contactSchema = {
         lo antes posible.
       </div>
 
-      <form
-        id="contact-form"
-        class="contact-form"
-        action="https://formsubmit.co/refugio@ayananomada.com"
-        method="POST"
-        novalidate
-      >
-        <input
-          type="hidden"
-          name="_next"
-          value="https://ayananomada.com/conecta-conmigo?enviado=1"
-        />
-        <input
-          type="hidden"
-          name="_subject"
-          id="hidden-subject"
-          value="Nuevo mensaje desde ayananomada.com"
-        />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      <form id="contact-form" class="contact-form" novalidate>
 
         <div class="field-group">
           <label for="nombre">
@@ -150,43 +132,38 @@ const contactSchema = {
 <script>
   const params = new URLSearchParams(window.location.search);
   const servicioParam = params.get('servicio');
-  const enviadoParam = params.get('enviado');
   const asuntoInput = document.getElementById('asunto') as HTMLInputElement | null;
-  const hiddenSubject = document.getElementById('hidden-subject') as HTMLInputElement | null;
-  const sentBanner = document.getElementById('sent-banner');
-
-  if (enviadoParam === '1' && sentBanner) {
-    sentBanner.hidden = false;
-  }
 
   if (servicioParam && asuntoInput && !asuntoInput.value) {
     asuntoInput.value = `Consulta sobre: ${servicioParam}`;
   }
 
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
   const feedback = document.getElementById('form-feedback');
 
-  if (form && feedback && submitBtn) {
+  if (form && feedback) {
     form.addEventListener('submit', (e) => {
+      e.preventDefault();
       const nombre = (document.getElementById('nombre') as HTMLInputElement).value.trim();
       const email = (document.getElementById('email') as HTMLInputElement).value.trim();
       const asunto = asuntoInput?.value.trim() || '';
+      const mensaje = (document.getElementById('mensaje') as HTMLTextAreaElement).value.trim();
 
       if (!nombre || !email) {
-        e.preventDefault();
         feedback.hidden = false;
         feedback.className = 'form-feedback error';
         feedback.textContent = 'Por favor, completa tu nombre y correo electrónico.';
         return;
       }
 
-      if (hiddenSubject) {
-        hiddenSubject.value = asunto || `Mensaje de ${nombre} — ayananomada`;
-      }
+      const subject = encodeURIComponent(asunto || `Mensaje de ${nombre} — ayananomada`);
+      const body = encodeURIComponent(`Nombre: ${nombre}\nEmail: ${email}\n\n${mensaje}`);
+      window.location.href = `mailto:refugio@ayananomada.com?subject=${subject}&body=${body}`;
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando...';
+      feedback.hidden = false;
+      feedback.className = 'form-feedback success';
+      feedback.textContent =
+        '¡Gracias por conectar, tesoro! Se abrirá tu aplicación de correo para enviar el mensaje a refugio@ayananomada.com.';
     });
   }
 </script>
