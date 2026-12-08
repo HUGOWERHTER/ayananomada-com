@@ -100,7 +100,7 @@ const pilares = [
           Mindfulness, Sonoterapia, Yoga y Oráculos Intuitivos.
         </p>
         <div class="hero-actions">
-          <a href="/sesiones" class="btn-pill">Explorar Sesiones</a>
+          <a href="/sesiones" class="btn-pill btn-pill--primary">Explorar Sesiones</a>
           <a href="/conecta-conmigo" class="btn-pill">Conecta Conmigo</a>
         </div>
       </div>
@@ -259,6 +259,16 @@ const pilares = [
     justify-content: center;
     gap: 16px;
     flex-wrap: wrap;
+  }
+
+  .btn-pill--primary {
+    background-color: var(--accent-olive);
+    color: #ffffff;
+  }
+
+  .btn-pill--primary:hover {
+    background-color: #78874d;
+    color: #ffffff;
   }
 
   .hero-photo {
