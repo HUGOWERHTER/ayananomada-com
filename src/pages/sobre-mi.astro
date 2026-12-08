@@ -38,40 +38,42 @@ const personSchema = {
   schema={personSchema}
 >
   <div class="container sobre-page">
-    <div class="spacer-40"></div>
+    <header class="sobre-header center-block">
+      <h1 class="script-heading sobre-title">Sobre Mí</h1>
+      <p class="bio-subtitle">
+        Rev. Lic. Ana C. · Facilitadora Holística de Bienestar
+      </p>
+    </header>
 
-    <!-- Section 1 -->
+    <!-- Section 1: Foto Izquierda | Texto Derecha -->
     <section class="two-col bio-section">
       <div>
         <img
           src="/images/sobre-1.jpg"
           alt="Rev. Lic. Ana C."
-          class="oval-photo bio-photo-tall"
+          class="oval-photo bio-photo"
           width="576"
           height="1024"
         />
       </div>
 
       <div class="bio-text">
-        <h2 class="bio-heading">
-          Rev. Lic. Ana C. Facilitadora Holística de Bienestar
-        </h2>
         <p>
           Soy Ana, fundadora de este Refugio del Alma llamado
           <em>ayananomada</em>. Nómada, viajera, caminante, amante de la
           naturaleza, la música, el arte… llevo mi casa a cuestas, voy ligera,
-          a dónde la energía me llame..
+          a donde la energía me llame...
         </p>
       </div>
     </section>
 
-    <div class="lotus-divider">
-      <a href="/" aria-label="ayananomada inicio">
-        <img src="/images/logo.webp" alt="ayananomada" width="232" height="142" />
-      </a>
+    <div class="lotus-divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <img src="/images/logo.webp" alt="" width="48" height="29" />
+      <span class="divider-line"></span>
     </div>
 
-    <!-- Section 2 -->
+    <!-- Section 2: Texto Izquierda | Foto Derecha -->
     <section class="two-col bio-section">
       <div class="bio-text">
         <p>
@@ -80,9 +82,9 @@ const personSchema = {
           Formal. Mi experiencia laboral ha sido por muchos años en el sistema
           educativo formal y en el área de inclusión, trabajando con personas de
           todas las edades, con y sin discapacidad. Llevo más de 20 años de
-          práctica personal en Yoga (aunque mi primer acercamiento fue muchos
-          antes, a los 14) Meditación y Reiki, y más de 15 de experiencia
-          facilitando procesos de formación continúa.
+          práctica personal en Yoga (aunque mi primer acercamiento fue mucho
+          antes, a los 14), Meditación y Reiki, y más de 15 de experiencia
+          facilitando procesos de formación continua.
         </p>
       </div>
 
@@ -90,24 +92,24 @@ const personSchema = {
         <img
           src="/images/sobre-2.jpg"
           alt="Ayananomada con cuenco tibetano"
-          class="oval-photo bio-photo-tall"
+          class="oval-photo bio-photo"
         />
       </div>
     </section>
 
-    <div class="lotus-divider">
-      <a href="/" aria-label="ayananomada inicio">
-        <img src="/images/logo.webp" alt="ayananomada" width="232" height="142" />
-      </a>
+    <div class="lotus-divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <img src="/images/logo.webp" alt="" width="48" height="29" />
+      <span class="divider-line"></span>
     </div>
 
-    <!-- Section 3 -->
+    <!-- Section 3: Foto Izquierda | Texto Derecha -->
     <section class="two-col bio-section">
       <div>
         <img
           src="/images/sobre-3.jpg"
           alt="Práctica espiritual y meditación"
-          class="faded-photo bio-photo-wide"
+          class="oval-photo bio-photo"
           width="1024"
           height="768"
         />
@@ -124,13 +126,13 @@ const personSchema = {
       </div>
     </section>
 
-    <div class="lotus-divider">
-      <a href="/" aria-label="ayananomada inicio">
-        <img src="/images/logo.webp" alt="ayananomada" width="232" height="142" />
-      </a>
+    <div class="lotus-divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <img src="/images/logo.webp" alt="" width="48" height="29" />
+      <span class="divider-line"></span>
     </div>
 
-    <!-- Section 4 -->
+    <!-- Section 4: Texto Izquierda | Foto Derecha -->
     <section class="two-col bio-section">
       <div class="bio-text">
         <p>
@@ -146,95 +148,122 @@ const personSchema = {
         <img
           src="/images/sobre-4.jpg"
           alt="Espacio de calma y bienestar"
-          class="faded-photo bio-photo-tall"
+          class="oval-photo bio-photo"
           width="768"
           height="1024"
         />
       </div>
     </section>
 
-    <div class="lotus-divider">
-      <a href="/" aria-label="ayananomada inicio">
-        <img src="/images/logo.webp" alt="ayananomada" width="232" height="142" />
-      </a>
+    <div class="lotus-divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <img src="/images/logo.webp" alt="" width="48" height="29" />
+      <span class="divider-line"></span>
     </div>
 
-    <!-- Section 5 -->
+    <!-- Section 5: Foto Izquierda | Texto Derecha -->
     <section class="two-col bio-section">
-      <div class="bio-text">
-        <p>
-          Quiero contarte, que no solamente me dedico a facilitar procesos de
-          formación en diversas áreas, sino que para que tu experiencia sea aún
-          más rica, profunda, significativa y transformativa, también al día de
-          hoy, continúo mi formación en diversas prácticas energéticas y
-          espirituales. Tesoro, quiero que sepas que éste no es solo mi espacio,
-          es tu Refugio del Alma. ¡Te doy la bienvenida!
-        </p>
-      </div>
-
       <div>
         <img
           src="/images/sobre-5.webp"
           alt="Ayana en el bosque"
-          class="faded-photo bio-photo-tall"
+          class="oval-photo bio-photo"
         />
+      </div>
+
+      <div class="bio-text">
+        <p>
+          Quiero contarte que no solamente me dedico a facilitar procesos de
+          formación en diversas áreas, sino que para que tu experiencia sea aún
+          más rica, profunda, significativa y transformativa, también al día de
+          hoy continúo mi formación en diversas prácticas energéticas y
+          espirituales. Tesoro, quiero que sepas que éste no es solo mi espacio,
+          es tu Refugio del Alma. ¡Te doy la bienvenida!
+        </p>
       </div>
     </section>
 
-    <div class="spacer-40"></div>
-
-    <div class="quote-block center-block">
+    <!-- Cierre -->
+    <section class="quote-block center-block">
       <p class="closing-quote">
         “Con raíces suaves y alas abiertas, te susurro desde el alma para que la
         calma te acaricie.”
       </p>
-      <h2 class="brand-wordmark">ayananomada</h2>
-    </div>
-
-    <div class="spacer-40"></div>
+      <p class="brand-wordmark">ayananomada</p>
+      <div class="closing-actions">
+        <a href="/sesiones" class="btn-pill btn-pill--primary">
+          Explorar Sesiones
+        </a>
+        <a href="/conecta-conmigo" class="btn-pill">Conecta Conmigo</a>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
-  .bio-heading {
+  .sobre-page {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  .sobre-header {
+    max-width: 720px;
+    margin: 0 auto 48px;
+  }
+
+  .sobre-title {
+    font-size: 56px;
+    margin-bottom: 10px;
+  }
+
+  .bio-subtitle {
     font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 400;
+    font-size: 18px;
     color: var(--accent-olive);
-    margin: 0 0 24px;
-    line-height: 1.4;
+    margin: 0;
   }
 
   .bio-text p {
     color: var(--text-taupe);
     margin: 0;
-    line-height: 1.75;
+    line-height: 1.8;
   }
 
-  .bio-photo-tall {
-    width: 72%;
-  }
-
-  .bio-photo-wide {
-    width: 90%;
-    border-radius: 16px;
+  .bio-photo {
+    width: 70%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
   }
 
   .lotus-divider {
-    text-align: center;
-    padding: 56px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 40px 0;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-cream);
   }
 
   .lotus-divider img {
-    width: 232px;
+    width: 48px;
     height: auto;
-    display: inline-block;
+    opacity: 0.75;
   }
 
   .quote-block {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 20px 0;
+    max-width: 740px;
+    margin: 64px auto 0;
+    background-color: #fffaf3;
+    border: 1px solid var(--border-cream);
+    border-radius: 24px;
+    padding: 40px 28px;
   }
 
   .closing-quote {
@@ -242,21 +271,42 @@ const personSchema = {
     font-size: 18px;
     font-style: italic;
     color: var(--text-taupe);
-    margin: 0 0 16px;
+    margin: 0 0 12px;
   }
 
   .brand-wordmark {
     font-family: var(--font-serif);
     font-weight: 700;
-    font-size: 32px;
+    font-size: 28px;
     color: var(--text-taupe);
-    margin: 0;
+    margin: 0 0 24px;
+  }
+
+  .closing-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-pill--primary {
+    background-color: var(--accent-olive);
+    color: #ffffff;
+  }
+
+  .btn-pill--primary:hover {
+    background-color: #78874d;
+    color: #ffffff;
   }
 
   @media (max-width: 768px) {
-    .bio-photo-tall,
-    .bio-photo-wide {
-      width: 85%;
+    .sobre-title {
+      font-size: 44px;
+    }
+
+    .bio-photo {
+      width: 82%;
     }
   }
 </style>
