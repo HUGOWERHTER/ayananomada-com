@@ -55,20 +55,21 @@ const reserveSchema = {
         <div class="step-block">
           <span class="step-label">2. Modalidad</span>
           <div class="modality-group" role="radiogroup" aria-label="Modalidad">
-            <label class="modality-option">
+            <label class="modality-option modality-option--disabled" aria-disabled="true">
               <input
                 type="radio"
                 name="modalidad"
                 value="1:1 por Videollamada"
-                checked
+                disabled
               />
-              <span>1:1 Videollamada</span>
+              <span>1:1 Videollamada <small class="soon-tag">(Próximamente)</small></span>
             </label>
             <label class="modality-option">
               <input
                 type="radio"
                 name="modalidad"
                 value="A distancia (sin cámara ni llamada)"
+                checked
               />
               <span>A distancia (sin cámara)</span>
             </label>
@@ -219,7 +220,7 @@ const reserveSchema = {
     'Noviembre',
     'Diciembre',
   ];
-  const horarios = ['09:00', '10:30', '12:00', '15:00', '16:30', '18:00', '19:30'];
+  const horarios = ['10:00', '11:00', '12:00', '13:00'];
 
   const practicaSelect = document.getElementById('practica-select') as HTMLSelectElement;
   const calMonthLabel = document.getElementById('cal-month-label') as HTMLElement;
@@ -246,13 +247,20 @@ const reserveSchema = {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  let viewYear = today.getFullYear();
-  let viewMonth = today.getMonth();
-  let selectedDate: Date | null = new Date(today.getTime() + 86400000);
-  if (selectedDate.getDay() === 0) {
-    selectedDate = new Date(selectedDate.getTime() + 86400000);
+  const isAvailableDay = (d: Date) => {
+    const dow = d.getDay();
+    return dow === 3 || dow === 6; // Miércoles (3) y Sábados (6)
+  };
+
+  let initialDate = new Date(today.getTime() + 86400000);
+  while (!isAvailableDay(initialDate)) {
+    initialDate = new Date(initialDate.getTime() + 86400000);
   }
-  let selectedTime: string = horarios[1];
+
+  let viewYear = initialDate.getFullYear();
+  let viewMonth = initialDate.getMonth();
+  let selectedDate: Date | null = initialDate;
+  let selectedTime: string = horarios[0];
 
   const formatDateEs = (d: Date) =>
     d.toLocaleDateString('es-ES', {
@@ -264,7 +272,7 @@ const reserveSchema = {
 
   const getModalidad = () =>
     (document.querySelector('input[name="modalidad"]:checked') as HTMLInputElement)?.value ||
-    '1:1 por Videollamada';
+    'A distancia (sin cámara ni llamada)';
 
   const updateSummary = () => {
     summaryPractica.textContent = `${practicaSelect.value} · ${getModalidad()}`;
@@ -294,8 +302,7 @@ const reserveSchema = {
     for (let day = 1; day <= daysInMonth; day++) {
       const cellDate = new Date(viewYear, viewMonth, day);
       const isPast = cellDate < today;
-      const isSunday = cellDate.getDay() === 0;
-      const disabled = isPast || isSunday;
+      const disabled = isPast || !isAvailableDay(cellDate);
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -553,6 +560,17 @@ const reserveSchema = {
 
   .modality-option input {
     accent-color: var(--accent-olive);
+  }
+
+  .modality-option--disabled {
+    opacity: 0.55;
+    background-color: #faf6f0;
+    cursor: not-allowed;
+  }
+
+  .soon-tag {
+    font-size: 11px;
+    color: var(--text-taupe);
   }
 
   .cal-header,
