@@ -13,6 +13,16 @@
       "source": "/servicios/",
       "destination": "/sesiones",
       "permanent": true
+    },
+    {
+      "source": "/bio",
+      "destination": "/links",
+      "permanent": false
+    },
+    {
+      "source": "/bio/",
+      "destination": "/links",
+      "permanent": false
     }
   ]
 }
