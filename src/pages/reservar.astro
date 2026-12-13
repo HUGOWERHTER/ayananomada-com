@@ -359,11 +359,7 @@ const reserveSchema = {
     if (selectedDate && selectedTime) {
       const utcSlot = romeToUtcDate(selectedDate, selectedTime);
       const localTime = formatLocalTime(utcSlot);
-      if (localTime !== selectedTime) {
-        summaryWhen.textContent = `${formatDateEs(selectedDate)} · ${localTime} hs (${userTz.replace(/_/g, ' ')}) — ${selectedTime} hs Italia`;
-      } else {
-        summaryWhen.textContent = `${formatDateEs(selectedDate)} a las ${selectedTime} hs (hora de Italia)`;
-      }
+      summaryWhen.textContent = `${formatDateEs(selectedDate)} a las ${localTime} hs (${userTz.replace(/_/g, ' ')})`;
     } else if (selectedDate) {
       summaryWhen.textContent = `${formatDateEs(selectedDate)} — elige un horario`;
     } else {
@@ -425,11 +421,7 @@ const reserveSchema = {
       if (selectedDate) {
         const utcSlot = romeToUtcDate(selectedDate, slot);
         const localTime = formatLocalTime(utcSlot);
-        if (localTime !== slot) {
-          btn.innerHTML = `<span>${localTime} hs</span><small class="slot-sub">${slot} IT</small>`;
-        } else {
-          btn.textContent = `${slot} hs`;
-        }
+        btn.textContent = `${localTime} hs`;
       } else {
         btn.textContent = `${slot} hs`;
       }
@@ -564,7 +556,7 @@ const reserveSchema = {
 
       feedback.hidden = false;
       feedback.className = 'form-feedback success';
-      feedback.textContent = `¡Reserva solicitada, tesoro! Recibimos tu turno para el ${fechaTexto} · ${horarioResumen}. Te escribiremos pronto a ${email}.`;
+      feedback.textContent = `¡Reserva solicitada, tesoro! Recibimos tu turno para el ${fechaTexto} a las ${localTime} hs. Te escribiremos pronto a ${email}.`;
       bookingForm.reset();
     } catch {
       feedback.hidden = false;
