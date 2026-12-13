@@ -168,7 +168,7 @@ const reserveSchema = {
               type="tel"
               id="b-whatsapp"
               class="field-input"
-              placeholder="+54 9 ..."
+              placeholder="+Código de país ..."
             />
           </div>
 
@@ -232,8 +232,88 @@ const reserveSchema = {
   const prevBtn = document.getElementById('prev-month') as HTMLButtonElement;
   const nextBtn = document.getElementById('next-month') as HTMLButtonElement;
 
-  const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Hora local';
+  const ROME_TZ = 'Europe/Rome';
+  const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ROME_TZ;
   tzLabel.textContent = userTz.replace(/_/g, ' ');
+
+  const whatsappInput = document.getElementById('b-whatsapp') as HTMLInputElement | null;
+  const tzToDialCode: Record<string, string> = {
+    'Europe/Rome': '+39 ...',
+    'Europe/Madrid': '+34 ...',
+    'Atlantic/Canary': '+34 ...',
+    'Europe/Paris': '+33 ...',
+    'Europe/Berlin': '+49 ...',
+    'Europe/London': '+44 ...',
+    'Europe/Lisbon': '+351 ...',
+    'Europe/Brussels': '+32 ...',
+    'Europe/Amsterdam': '+31 ...',
+    'Europe/Zurich': '+41 ...',
+    'Europe/Vienna': '+43 ...',
+    'America/Buenos_Aires': '+54 9 ...',
+    'America/Argentina/Buenos_Aires': '+54 9 ...',
+    'America/Argentina/Cordoba': '+54 9 ...',
+    'America/Argentina/Mendoza': '+54 9 ...',
+    'America/Argentina/Rosario': '+54 9 ...',
+    'America/Montevideo': '+598 ...',
+    'America/Santiago': '+56 ...',
+    'America/Sao_Paulo': '+55 ...',
+    'America/Bogota': '+57 ...',
+    'America/Lima': '+51 ...',
+    'America/Mexico_City': '+52 ...',
+    'America/Cancun': '+52 ...',
+    'America/Monterrey': '+52 ...',
+    'America/Caracas': '+58 ...',
+    'America/Guayaquil': '+593 ...',
+    'America/Asuncion': '+595 ...',
+    'America/La_Paz': '+591 ...',
+    'America/New_York': '+1 ...',
+    'America/Chicago': '+1 ...',
+    'America/Denver': '+1 ...',
+    'America/Los_Angeles': '+1 ...',
+    'America/Toronto': '+1 ...',
+  };
+
+  if (whatsappInput) {
+    let prefix = tzToDialCode[userTz];
+    if (!prefix && userTz.startsWith('America/Argentina/')) {
+      prefix = '+54 9 ...';
+    }
+    whatsappInput.placeholder = prefix || '+Código de país ...';
+  }
+
+  const romeToUtcDate = (date: Date, timeStr: string) => {
+    const [hh, mm] = timeStr.split(':').map(Number);
+    const utcGuess = new Date(
+      Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), hh, mm, 0)
+    );
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: ROME_TZ,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(utcGuess);
+    const get = (type: string) => Number(parts.find((p) => p.type === type)?.value || 0);
+    const romeAsUtc = Date.UTC(
+      get('year'),
+      get('month') - 1,
+      get('day'),
+      get('hour') % 24,
+      get('minute'),
+      0
+    );
+    return new Date(utcGuess.getTime() - (romeAsUtc - utcGuess.getTime()));
+  };
+
+  const formatLocalTime = (utcDate: Date) =>
+    new Intl.DateTimeFormat('es-ES', {
+      timeZone: userTz,
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(utcDate);
 
   const params = new URLSearchParams(window.location.search);
   const servicioParam = params.get('servicio');
@@ -277,7 +357,13 @@ const reserveSchema = {
   const updateSummary = () => {
     summaryPractica.textContent = `${practicaSelect.value} · ${getModalidad()}`;
     if (selectedDate && selectedTime) {
-      summaryWhen.textContent = `${formatDateEs(selectedDate)} a las ${selectedTime} hs (${userTz})`;
+      const utcSlot = romeToUtcDate(selectedDate, selectedTime);
+      const localTime = formatLocalTime(utcSlot);
+      if (localTime !== selectedTime) {
+        summaryWhen.textContent = `${formatDateEs(selectedDate)} · ${localTime} hs (${userTz.replace(/_/g, ' ')}) — ${selectedTime} hs Italia`;
+      } else {
+        summaryWhen.textContent = `${formatDateEs(selectedDate)} a las ${selectedTime} hs (hora de Italia)`;
+      }
     } else if (selectedDate) {
       summaryWhen.textContent = `${formatDateEs(selectedDate)} — elige un horario`;
     } else {
@@ -321,6 +407,7 @@ const reserveSchema = {
       btn.addEventListener('click', () => {
         selectedDate = cellDate;
         renderCalendar();
+        renderSlots();
         updateSummary();
       });
 
@@ -333,8 +420,20 @@ const reserveSchema = {
     horarios.forEach((slot) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.textContent = `${slot} hs`;
       btn.className = 'slot-btn';
+
+      if (selectedDate) {
+        const utcSlot = romeToUtcDate(selectedDate, slot);
+        const localTime = formatLocalTime(utcSlot);
+        if (localTime !== slot) {
+          btn.innerHTML = `<span>${localTime} hs</span><small class="slot-sub">${slot} IT</small>`;
+        } else {
+          btn.textContent = `${slot} hs`;
+        }
+      } else {
+        btn.textContent = `${slot} hs`;
+      }
+
       if (selectedTime === slot) btn.classList.add('selected');
 
       btn.addEventListener('click', () => {
@@ -384,8 +483,8 @@ const reserveSchema = {
   const gcalLink = document.getElementById('gcal-link') as HTMLAnchorElement;
 
   const toGCalDate = (date: Date, timeStr: string, addMinutes = 0) => {
-    const [hh, mm] = timeStr.split(':').map(Number);
-    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hh, mm + addMinutes);
+    const utcSlot = romeToUtcDate(date, timeStr);
+    const d = new Date(utcSlot.getTime() + addMinutes * 60000);
     return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
   };
 
@@ -413,6 +512,12 @@ const reserveSchema = {
     const practica = practicaSelect.value;
     const modalidad = getModalidad();
     const fechaTexto = formatDateEs(selectedDate);
+    const utcSlot = romeToUtcDate(selectedDate, selectedTime);
+    const localTime = formatLocalTime(utcSlot);
+    const horarioResumen =
+      localTime !== selectedTime
+        ? `${localTime} hs (${userTz}) / ${selectedTime} hs Italia`
+        : `${selectedTime} hs Italia`;
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Confirmando...';
@@ -427,14 +532,14 @@ const reserveSchema = {
         body: JSON.stringify({
           access_key: 'a1ebf276-0133-4954-a8df-8814e28bd852',
           from_name: 'ayananomada.com — Calendario',
-          subject: `Nueva reserva: ${practica} (${fechaTexto} ${selectedTime})`,
+          subject: `Nueva reserva: ${practica} (${fechaTexto} ${selectedTime} IT)`,
           name: nombre,
           email,
           message: [
             `Práctica: ${practica}`,
             `Modalidad: ${modalidad}`,
             `Fecha: ${fechaTexto}`,
-            `Horario: ${selectedTime} hs (${userTz})`,
+            `Horario: ${horarioResumen}`,
             `WhatsApp / Teléfono: ${whatsapp || 'No indicado'}`,
             `Notas: ${notas || 'Sin notas adicionales'}`,
           ].join('\n'),
@@ -451,7 +556,7 @@ const reserveSchema = {
       const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
         `${practica} — ayananomada`
       )}&dates=${startIso}/${endIso}&details=${encodeURIComponent(
-        `Modalidad: ${modalidad}\nFacilitadora: Rev. Lic. Ana C. (refugio@ayananomada.com)`
+        `Modalidad: ${modalidad}\nHorario: ${horarioResumen}\nFacilitadora: Rev. Lic. Ana C. (refugio@ayananomada.com)`
       )}`;
 
       gcalLink.href = gcalUrl;
@@ -459,7 +564,7 @@ const reserveSchema = {
 
       feedback.hidden = false;
       feedback.className = 'form-feedback success';
-      feedback.textContent = `¡Reserva solicitada, tesoro! Recibimos tu turno para el ${fechaTexto} a las ${selectedTime} hs. Te escribiremos pronto a ${email}.`;
+      feedback.textContent = `¡Reserva solicitada, tesoro! Recibimos tu turno para el ${fechaTexto} · ${horarioResumen}. Te escribiremos pronto a ${email}.`;
       bookingForm.reset();
     } catch {
       feedback.hidden = false;
@@ -672,6 +777,11 @@ const reserveSchema = {
   }
 
   :global(.slot-btn) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
     padding: 9px 6px;
     border-radius: 10px;
     border: 1px solid #e8dccb;
@@ -681,6 +791,11 @@ const reserveSchema = {
     color: #4a3f35;
     cursor: pointer;
     transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  :global(.slot-sub) {
+    font-size: 10.5px;
+    opacity: 0.72;
   }
 
   :global(.slot-btn:hover) {
