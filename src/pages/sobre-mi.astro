@@ -308,6 +308,16 @@ const personSchema = {
     color: #ffffff;
   }
 
+  @media (max-width: 921px) {
+    .bio-section > div:not(.bio-text) {
+      order: 1;
+    }
+
+    .bio-section .bio-text {
+      order: 2;
+    }
+  }
+
   @media (max-width: 768px) {
     .sobre-title {
       font-size: 44px;
