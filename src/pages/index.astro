@@ -117,7 +117,7 @@ const pilares = [
     </section>
 
     <!-- Intro Section -->
-    <section class="two-col home-section">
+    <section class="two-col home-section intro-section">
       <div>
         <img
           src="/images/home-intro.webp"
@@ -380,13 +380,44 @@ const pilares = [
     }
   }
 
+  @media (max-width: 921px) {
+    .intro-section .intro-copy {
+      order: -1;
+    }
+  }
+
   @media (max-width: 768px) {
+    .home-page {
+      padding-top: 8px;
+    }
+
+    .hero-left {
+      padding: 8px 12px 4px;
+    }
+
     .hero-title {
-      font-size: 48px;
+      font-size: 46px;
+      margin-bottom: 6px;
+    }
+
+    .hero-lotus-link {
+      width: 28%;
     }
 
     .brand-wordmark {
       font-size: 26px;
+      margin: 2px 0 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-photo {
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center 56%;
     }
 
     .home-section {
