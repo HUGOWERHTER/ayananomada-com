@@ -46,6 +46,28 @@ a {
   color: var(--accent-terracotta);
 }
 
+a,
+button,
+summary,
+label,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: rgba(247, 239, 228, 0.55);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 2px;
+}
+
+.btn-pill:active {
+  background-color: #efe2d1;
+  color: var(--nav-hover);
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
