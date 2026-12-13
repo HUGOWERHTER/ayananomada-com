@@ -53,19 +53,20 @@ label,
 input,
 textarea,
 select {
-  -webkit-tap-highlight-color: rgba(247, 239, 228, 0.55);
+  -webkit-tap-highlight-color: transparent;
 }
 
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--accent-terracotta);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(198, 109, 61, 0.25);
 }
 
 .btn-pill:active {
   background-color: #efe2d1;
   color: var(--nav-hover);
+  transform: scale(0.98);
 }
 
 .container {
