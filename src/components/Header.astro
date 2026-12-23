@@ -2,10 +2,10 @@
 const currentPath = Astro.url.pathname;
 
 const navItems = [
-  { label: 'Fiestas', href: '/#fiestas' },
-  { label: 'Sobre Mí', href: '/sobre-mi' },
-  { label: 'Sesiones', href: '/sesiones' },
-  { label: 'Conecta Conmigo', href: '/conecta-conmigo' },
+  { label: 'Fiestas', href: '/fiestas', festive: true },
+  { label: 'Sobre Mí', href: '/sobre-mi', festive: false },
+  { label: 'Sesiones', href: '/sesiones', festive: false },
+  { label: 'Conecta Conmigo', href: '/conecta-conmigo', festive: false },
 ];
 
 const isActive = (href: string) =>
@@ -30,9 +30,9 @@ const isActive = (href: string) =>
             <li>
               <a
                 href={item.href}
-                class:list={[{ active: isActive(item.href) }]}
+                class:list={[{ active: isActive(item.href), festive: item.festive }]}
               >
-                {item.label}
+                {item.festive ? `✨ ${item.label}` : item.label}
               </a>
             </li>
           ))}
@@ -103,9 +103,9 @@ const isActive = (href: string) =>
           <li>
             <a
               href={item.href}
-              class:list={[{ active: isActive(item.href) }]}
+              class:list={[{ active: isActive(item.href), festive: item.festive }]}
             >
-              {item.label}
+              {item.festive ? `✨ ${item.label}` : item.label}
             </a>
           </li>
         ))}
@@ -190,6 +190,18 @@ const isActive = (href: string) =>
 
   .main-nav a:hover {
     transform: scale(1.2);
+  }
+
+  .main-nav a.festive,
+  .mobile-drawer a.festive {
+    color: #a62c2b;
+    font-weight: 700;
+  }
+
+  .main-nav a.festive:hover,
+  .main-nav a.festive.active,
+  .mobile-drawer a.festive.active {
+    color: #821f1e;
   }
 
   .social-links {

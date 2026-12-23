@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Especial Fiestas · ayananomada — Refugio del Alma"
+  description="Mini-Botiquín Edición Fiestas, Tarjeta de Regalo «Paz en las Fiestas» y Mini-Guía Gratuita de 7 Chakras. Voz de Rev. Lic. Ana Coss y música original en 432 Hz de Petirosso."
+  ogImage="/images/home-hero.webp"
+>
+  <div class="container fiestas-page">
+    <section class="fiestas-hero center-block">
+      <p class="fiestas-eyebrow">✨ Edición Especial · Fiestas ✨</p>
+      <h1 class="script-heading fiestas-title">Calma para estas Fiestas</h1>
+      <p class="fiestas-subtitle">
+        Recursos breves y cálidos para acompañarte en las reuniones, la nostalgia y el cierre de año. Voz y acompañamiento de <strong>Rev. Lic. Ana Coss</strong> · Música original en 432 Hz de <strong>Petirosso</strong>.
+      </p>
+    </section>
+
+    <section class="fiestas-grid" aria-label="Recursos especiales de Fiestas">
+      <article class="fiesta-card fiesta-card--featured">
+        <span class="fiesta-badge">✨ Nuevo</span>
+        <h2>Mini-Botiquín Edición Fiestas</h2>
+        <p>
+          Guía interactiva en PDF + 3 audios guiados (6–7 min) para antes de la cena familiar, la nostalgia y la sobrecarga social.
+        </p>
+        <a
+          href="https://payhip.com/b/hnY0G"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-pill btn-pill--festive"
+        >
+          Comprar · €9,99
+        </a>
+      </article>
+
+      <article class="fiesta-card">
+        <span class="fiesta-badge">🎁 Para Regalar</span>
+        <h2>Tarjeta de Regalo «Paz en las Fiestas»</h2>
+        <p>
+          Regala el Mini-Botiquín Especial de Fiestas a alguien especial. Disponible como regalo al finalizar la compra en Payhip.
+        </p>
+        <a
+          href="https://payhip.com/b/hnY0G"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-pill"
+        >
+          Regalar · €9,99
+        </a>
+      </article>
+
+      <article class="fiesta-card">
+        <span class="fiesta-badge fiesta-badge--olive">Gratis</span>
+        <h2>Mini-Guía: Mapa de 7 Chakras</h2>
+        <p>
+          Chequeo energético rápido y micro-ritual de 3 días en PDF para reconectar con tu calma en estas fechas.
+        </p>
+        <a
+          href="/Mini-Guia-Gratuita-Mapa-Energia-7-Chakras.pdf"
+          download
+          class="btn-pill"
+        >
+          Descargar PDF gratis
+        </a>
+      </article>
+    </section>
+
+    <section class="fiestas-note center-block">
+      <p>
+        ¿Prefieres un acompañamiento personalizado? <a href="/sesiones">Explora las sesiones 1:1</a> o <a href="/conecta-conmigo">escríbeme</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .fiestas-page {
+    padding-top: 32px;
+    padding-bottom: 56px;
+  }
+
+  .fiestas-hero {
+    max-width: 720px;
+    margin: 0 auto 40px;
+    padding: 36px 24px;
+    background: linear-gradient(135deg, #fffaf3 0%, #fdf2f0 100%);
+    border: 1px solid #ecd3ce;
+    border-radius: 28px;
+  }
+
+  .fiestas-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a62c2b;
+    margin: 0 0 8px;
+  }
+
+  .fiestas-title {
+    font-size: 56px;
+    color: #a62c2b;
+    margin: 0 0 14px;
+  }
+
+  .fiestas-subtitle {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-taupe);
+    margin: 0;
+  }
+
+  .fiestas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .fiesta-card {
+    background-color: #fffaf3;
+    border: 1px solid var(--border-cream);
+    border-radius: 22px;
+    padding: 30px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .fiesta-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(166, 44, 43, 0.1);
+  }
+
+  .fiesta-card--featured {
+    border-color: #a62c2b;
+    box-shadow: 0 8px 24px rgba(166, 44, 43, 0.1);
+  }
+
+  .fiesta-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #a62c2b;
+    background-color: #fbeae8;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .fiesta-badge--olive {
+    color: var(--accent-olive);
+    background-color: #eef3e4;
+  }
+
+  .fiesta-card h2 {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--accent-olive);
+    margin: 0 0 12px;
+  }
+
+  .fiesta-card p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-taupe);
+    margin: 0 0 22px;
+    flex: 1;
+  }
+
+  .btn-pill--festive {
+    background-color: #a62c2b;
+    color: #ffffff;
+  }
+
+  .btn-pill--festive:hover {
+    background-color: #821f1e;
+    color: #ffffff;
+  }
+
+  .fiestas-note {
+    margin-top: 40px;
+    font-size: 14.5px;
+    color: var(--text-taupe);
+  }
+
+  .fiestas-note a {
+    color: #a62c2b;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 920px) {
+    .fiestas-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .fiestas-title {
+      font-size: 40px;
+    }
+  }
+</style>
