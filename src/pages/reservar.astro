@@ -326,13 +326,16 @@ const reserveSchema = {
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+  const tomorrow = new Date(today.getTime() + 86400000);
+  const reopenDate = new Date(2027, 0, 15); // 15 de enero de 2027
+  const minDate = reopenDate > tomorrow ? reopenDate : tomorrow;
 
   const isAvailableDay = (d: Date) => {
     const dow = d.getDay();
     return dow === 3 || dow === 6; // Miércoles (3) y Sábados (6)
   };
 
-  let initialDate = new Date(today.getTime() + 86400000);
+  let initialDate = new Date(minDate.getTime());
   while (!isAvailableDay(initialDate)) {
     initialDate = new Date(initialDate.getTime() + 86400000);
   }
@@ -383,7 +386,7 @@ const reserveSchema = {
 
     for (let day = 1; day <= daysInMonth; day++) {
       const cellDate = new Date(viewYear, viewMonth, day);
-      const isPast = cellDate < today;
+      const isPast = cellDate < minDate;
       const disabled = isPast || !isAvailableDay(cellDate);
 
       const btn = document.createElement('button');
@@ -439,7 +442,7 @@ const reserveSchema = {
   };
 
   prevBtn.addEventListener('click', () => {
-    const minMonth = today.getFullYear() * 12 + today.getMonth();
+    const minMonth = minDate.getFullYear() * 12 + minDate.getMonth();
     const current = viewYear * 12 + viewMonth;
     if (current <= minMonth) return;
     viewMonth -= 1;
