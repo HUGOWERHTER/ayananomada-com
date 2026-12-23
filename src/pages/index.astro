@@ -176,6 +176,60 @@ const pilares = [
       </div>
     </section>
 
+    <!-- Especial Fiestas 2026 -->
+    <section id="fiestas" class="home-section fiestas-section">
+      <p class="fiestas-eyebrow">Edición Especial · Fiestas</p>
+      <h2 class="script-heading pilares-title">Calma para estas Fiestas</h2>
+      <div class="fiestas-grid">
+        <article class="fiesta-card fiesta-card--featured">
+          <span class="fiesta-badge">Nuevo</span>
+          <h3>Mini-Botiquín Edición Fiestas</h3>
+          <p>
+            Guía interactiva en PDF + 3 audios guiados (6–7 min) con voz de Rev. Lic. Ana Coss y música original en 432 Hz de Petirosso.
+          </p>
+          <a
+            href="https://payhip.com/b/hnY0G"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill btn-pill--primary"
+          >
+            Comprar · €9,99
+          </a>
+        </article>
+
+        <article class="fiesta-card">
+          <span class="fiesta-badge">Para Regalar</span>
+          <h3>Tarjeta de Regalo «Paz en las Fiestas»</h3>
+          <p>
+            Regala el Mini-Botiquín Especial de Fiestas a alguien especial. Disponible como regalo al finalizar la compra en Payhip.
+          </p>
+          <a
+            href="https://payhip.com/b/hnY0G"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill"
+          >
+            Regalar · €9,99
+          </a>
+        </article>
+
+        <article class="fiesta-card">
+          <span class="fiesta-badge">Gratis</span>
+          <h3>Mini-Guía: Mapa de 7 Chakras</h3>
+          <p>
+            Chequeo energético rápido y micro-ritual de 3 días en PDF para reconectar con tu calma.
+          </p>
+          <a
+            href="/Mini-Guia-Gratuita-Mapa-Energia-7-Chakras.pdf"
+            download
+            class="btn-pill"
+          >
+            Descargar PDF gratis
+          </a>
+        </article>
+      </div>
+    </section>
+
     <!-- Pilares / Vista rápida de servicios -->
     <section class="home-section pilares-section">
       <h2 class="script-heading pilares-title">Caminos para tu Bienestar</h2>
@@ -313,6 +367,73 @@ const pilares = [
     margin-bottom: 24px;
   }
 
+  .fiestas-eyebrow {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-terracotta);
+    margin: 0 0 6px;
+  }
+
+  .fiestas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .fiesta-card {
+    background-color: #fffaf3;
+    border: 1px solid var(--border-cream);
+    border-radius: 22px;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .fiesta-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(165, 143, 120, 0.14);
+  }
+
+  .fiesta-card--featured {
+    border-color: var(--accent-olive);
+    box-shadow: 0 8px 24px rgba(138, 154, 91, 0.12);
+  }
+
+  .fiesta-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent-terracotta);
+    background-color: #f7efe4;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .fiesta-card h3 {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-olive);
+    margin: 0 0 10px;
+  }
+
+  .fiesta-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-taupe);
+    margin: 0 0 20px;
+    flex: 1;
+  }
+
   .pilares-title {
     font-size: 46px;
     text-align: center;
@@ -375,6 +496,10 @@ const pilares = [
   }
 
   @media (max-width: 960px) {
+    .fiestas-grid {
+      grid-template-columns: 1fr;
+    }
+
     .pilares-grid {
       grid-template-columns: repeat(2, 1fr);
     }

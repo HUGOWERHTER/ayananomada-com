@@ -8,34 +8,60 @@ const canonicalUrl = 'https://ayananomada.com/links';
 
 const primaryLinks = [
   {
+    label: 'Mini-Botiquín Edición Fiestas',
+    sublabel: 'Guía PDF + 3 audios guiados (432 Hz) · €9,99',
+    href: 'https://payhip.com/b/hnY0G',
+    primary: true,
+    external: true,
+  },
+  {
+    label: 'Regalar «Paz en las Fiestas»',
+    sublabel: 'Tarjeta de Regalo Digital · €9,99',
+    href: 'https://payhip.com/b/hnY0G',
+    primary: false,
+    external: true,
+  },
+  {
+    label: 'Mini-Guía Gratuita: 7 Chakras',
+    sublabel: 'Descarga directa en PDF',
+    href: '/Mini-Guia-Gratuita-Mapa-Energia-7-Chakras.pdf',
+    primary: false,
+    external: false,
+  },
+  {
     label: 'Reserva tu Sesión',
     sublabel: 'Elige tu día y horario',
     href: '/reservar',
-    primary: true,
+    primary: false,
+    external: false,
   },
   {
     label: 'Prácticas Holísticas',
     sublabel: 'Reiki, Mindfulness, Sonoterapia, Chakras y Oráculos',
     href: '/sesiones',
     primary: false,
+    external: false,
   },
   {
     label: 'Sobre Mí',
     sublabel: 'Conoce a Rev. Lic. Ana C.',
     href: '/sobre-mi',
     primary: false,
+    external: false,
   },
   {
     label: 'Conecta Conmigo',
     sublabel: 'Escríbeme tus consultas',
     href: '/conecta-conmigo',
     primary: false,
+    external: false,
   },
   {
     label: 'Visitar Web Completa',
     sublabel: 'ayananomada.com',
     href: '/',
     primary: false,
+    external: false,
   },
 ];
 ---
@@ -91,6 +117,8 @@ const primaryLinks = [
           {primaryLinks.map((item) => (
             <a
               href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
               class:list={['link-btn', { 'link-btn--primary': item.primary }]}
             >
               <span class="link-btn-title">{item.label}</span>
