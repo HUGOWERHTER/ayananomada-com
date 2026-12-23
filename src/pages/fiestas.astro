@@ -83,8 +83,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     max-width: 720px;
     margin: 0 auto 40px;
     padding: 36px 24px;
-    background: linear-gradient(135deg, #fffaf3 0%, #fdf2f0 100%);
-    border: 1px solid #ecd3ce;
+    background: linear-gradient(135deg, #fffaf3 0%, #f4f7ee 100%);
+    border: 1px solid #d5dec3;
     border-radius: 28px;
   }
 
@@ -93,13 +93,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #a62c2b;
+    color: var(--accent-olive);
     margin: 0 0 8px;
   }
 
   .fiestas-title {
     font-size: 56px;
-    color: #a62c2b;
+    color: var(--accent-olive);
     margin: 0 0 14px;
   }
 
@@ -130,12 +130,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .fiesta-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 26px rgba(166, 44, 43, 0.1);
+    box-shadow: 0 10px 26px rgba(138, 154, 91, 0.12);
   }
 
   .fiesta-card--featured {
-    border-color: #a62c2b;
-    box-shadow: 0 8px 24px rgba(166, 44, 43, 0.1);
+    border-color: var(--accent-olive);
+    box-shadow: 0 8px 24px rgba(138, 154, 91, 0.12);
   }
 
   .fiesta-badge {
@@ -144,8 +144,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #a62c2b;
-    background-color: #fbeae8;
+    color: var(--accent-olive);
+    background-color: #eef3e4;
     padding: 5px 14px;
     border-radius: 999px;
     margin-bottom: 14px;
@@ -173,12 +173,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .btn-pill--festive {
-    background-color: #a62c2b;
+    background-color: var(--accent-olive);
     color: #ffffff;
   }
 
   .btn-pill--festive:hover {
-    background-color: #821f1e;
+    background-color: #78874d;
     color: #ffffff;
   }
 
@@ -189,7 +189,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .fiestas-note a {
-    color: #a62c2b;
+    color: var(--accent-olive);
     font-weight: 700;
     text-decoration: underline;
   }
